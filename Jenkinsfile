@@ -62,7 +62,7 @@ pipeline {
                             --comment "Deploy ${APP_NAME}" \
                             --parameters '{"commands" : [
                                "docker login ${REGISTRY} --username jang314 --password jang314",
-                               "cd /workspace",
+                               "cd /data/gateway-server",
                                "export HOST_IP=\$(hostname -i)",
                                "export GATEWAY_IMAGE_TAG=${IMAGE_TAG}",
                                "docker stop ${APP_NAME} || true",
