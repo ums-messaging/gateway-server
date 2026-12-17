@@ -30,3 +30,7 @@ eureka:
 logging:
   file:
     name: logs/app.log
+  level:
+    org.springframework.cloud.gateway: TRACE
+    org.springframework.cloud.loadbalancer: DEBUG
+    reactor.netty.http.client: DEBUG
