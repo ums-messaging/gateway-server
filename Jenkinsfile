@@ -67,7 +67,7 @@ pipeline {
                                "export GATEWAY_IMAGE_TAG=${IMAGE_TAG}",
                                "docker stop ${APP_NAME} || true",
                                "docker rm ${APP_NAME} || true",
-                               "docker compose pull gateway-server && docker-compose up -d --no-deps gateway-server"
+                               "docker-compose pull gateway-server && docker-compose up -d --no-deps gateway-server"
                             ]}'
                     """
                  }
