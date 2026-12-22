@@ -34,3 +34,18 @@ logging:
     org.springframework.cloud.gateway: TRACE
     org.springframework.cloud.loadbalancer: DEBUG
     reactor.netty.http.client: DEBUG
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: health, info, metrics, prometheus
+
+  endpoint:
+    prometheus:
+      access: read-only
+
+  prometheus:
+    metrics:
+      export:
+        enabled: true
