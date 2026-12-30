@@ -21,7 +21,9 @@ eureka:
     ip-address: ${host_ip:localhost}
     hostname: ${host_ip:localhost}
     instance-id: ${spring.application.name}:${host_ip:localhost}:${random.value}
-    non-secure-port: ${server.port}
+    non-secure-port: ${EUREKA_INSTANCE_NONSECUREPORT:18000}
+    health-check-url: http://${eureka.instance.hostname}:${eureka.instance.non-secure-port}/actuator/health
+    status-page-url: http://${eureka.instance.hostname}:${eureka.instance.non-secure-port}/actuator/info
   client:
     register-with-eureka: true
     fetch-registry: true
